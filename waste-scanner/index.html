@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waste scanner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main>
+    <h1>Waste scanner</h1>
+
+    <!-- The live camera (video) with a drawing layer (canvas) on top for the corner brackets -->
+    <div class="view">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+    </div>
+
+    <!-- Big text = item name. Small text = waste category or status -->
+    <p id="result" aria-live="polite">Ready</p>
+    <p id="hint">Place one item in the middle of the frame.</p>
+    <button id="start">Start camera</button>
+  </main>
+
+  <!-- Fast object finder (loads first) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+  <!-- Our own code -->
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
